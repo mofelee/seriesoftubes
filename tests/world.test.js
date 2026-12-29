@@ -18,6 +18,9 @@ test('picking any city starts the network there, and the line under the drawer f
   assert.equal(ev("document.getElementById('homeWhat').textContent"), 'Lisbon · ' + ev("REG[CITY.lis.reg]"), 'and names the city in full');
   choose(ev, 'nyc');
   assert.equal(ev("document.getElementById('homeWhat').textContent"), ev("tr('title.huge_eyeball_market_pricey')"), 'a suggested home says what it is like');
+  assert.ok(ev("!!document.querySelector('#homeSel optgroup:first-child option[value=hkg]')"), 'Hong Kong is among the suggested homes');
+  choose(ev, 'hkg');
+  assert.equal(ev("document.getElementById('homeWhat').textContent"), ev("tr('title.a_stones_throw_from_shenzhen')"), 'and has its own line');
   choose(ev, 'akl');
   ev("ACT.start({});if(UI.pendGame)ACT.pitchSkip()");
   assert.equal(ev('S.home'), 'akl');

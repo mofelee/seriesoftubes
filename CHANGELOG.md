@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The project follows
 - A full route on your own cable system can now light a fiber pair that another route has but does not use. The game first lights the route's own pairs, then a spare one, and only then takes an unlit one from the route that misses it least; the button names that route and has the whole price on it. A lit pair never moves, and neither does one of a route that is still being built or that a customer rents pairs of. A new branch follows the same rules.
 - When a full route on your own cable system can get no more fiber, its panel now says where on the cable the pairs ran out and why, and how many unused routes hold pairs there.
 - The game now speaks Simplified Chinese (简体中文). It follows your browser's language, or pick it under Settings or on the title screen. Networking terms such as peering and transit stay in English, and cities and countries show their English name with the Chinese one in brackets.
+- Hong Kong is now one of the suggested home cities when you start a new game. It is where many Chinese BGP hobbyists start out, and the descriptions of all the suggested cities got a little funnier too.
 
 ## [5.21.0] — 2026-12-26
 

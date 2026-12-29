@@ -1,4 +1,4 @@
-// Five suggested homes, or any city with someone selling transit there. Hidden cities and China (which needs
+// Six suggested homes, or any city with someone selling transit there. Hidden cities and China (which needs
 // a license first) can't be a home, and neither can a city where nobody sells transit: you'd start cut off.
 // With Lifeline every POP must reach home, so a home nothing could ever link to (isleOf(), #553) would stay alone for good.
 const homeOk=c=>own(CITY,c)&&!CITY[c].off&&!CITY[c].cn&&!homeIsle(c)&&NETS.some(n=>sellsAt(n,c));
@@ -6,14 +6,14 @@ const homeIsle=c=>UI.mode!=='sandbox'&&UI.mods.includes('lifeline')&&!!isleOf(c,
 // The drawer follows the challenges: a home they rule out goes back to Frankfurt, and the line under the drawer says why.
 function homeRefresh(){const c=UI.startCity,moved=own(CITY,c)&&homeIsle(c);if(moved)UI.startCity='fra';const s=$('homeSel');if(s)s.outerHTML=homePick();
   const why=moved?`<b>${esc(tr('title.home_isle',{city:CITY[c].name}))}</b> `:'',w=$('homeWhat'),t=$('tSum');if(w)w.innerHTML=why+homeWhat();if(t&&moved)t.innerHTML=why+tSum();}
-const START5=['fra','nyc','sin','sao','syd'];
-// One drawer for the home city: the five suggested homes first, then every city with transit by continent.
-const START_D=()=>({fra:tr('title.crossroads_of_europe_de_kicks_ix'),nyc:tr('title.huge_eyeball_market_pricey'),sin:tr('title.asia_hub_great_peering_far_from'),sao:tr('title.big_hungry_market_few_providers'),syd:tr('title.hard_mode_pricey_everything')});
-function homePick(){const cs=Object.keys(CITY).filter(c=>homeOk(c)&&!START5.includes(c)),cur=UI.startCity,opt=c=>`<option value="${c}"${c===cur?' selected':''}>${esc(CITY[c].name)}</option>`;
-  return `<select class="pick homepick" id="homeSel" data-chg="pickHome" aria-labelledby="homeLbl"><optgroup label="${esc(tr('title.suggested'))}">${START5.map(opt).join('')}</optgroup>${Object.keys(REG).map(r=>{const g=cs.filter(c=>CITY[c].reg===r).sort((a,b)=>CITY[a].name.localeCompare(CITY[b].name));
+const START_C=['fra','nyc','hkg','sin','sao','syd'];
+// One drawer for the home city: the six suggested homes first, then every city with transit by continent.
+const START_D=()=>({fra:tr('title.crossroads_of_europe_de_kicks_ix'),nyc:tr('title.huge_eyeball_market_pricey'),hkg:tr('title.a_stones_throw_from_shenzhen'),sin:tr('title.asia_hub_great_peering_far_from'),sao:tr('title.big_hungry_market_few_providers'),syd:tr('title.hard_mode_pricey_everything')});
+function homePick(){const cs=Object.keys(CITY).filter(c=>homeOk(c)&&!START_C.includes(c)),cur=UI.startCity,opt=c=>`<option value="${c}"${c===cur?' selected':''}>${esc(CITY[c].name)}</option>`;
+  return `<select class="pick homepick" id="homeSel" data-chg="pickHome" aria-labelledby="homeLbl"><optgroup label="${esc(tr('title.suggested'))}">${START_C.map(opt).join('')}</optgroup>${Object.keys(REG).map(r=>{const g=cs.filter(c=>CITY[c].reg===r).sort((a,b)=>CITY[a].name.localeCompare(CITY[b].name));
     return g.length?`<optgroup label="${esc(REG[r])}">${g.map(opt).join('')}</optgroup>`:'';}).join('')}</select>`;}
 // The line under the drawer: what the suggested home is like, or which continent another city is on.
-const homeWhat=()=>START5.includes(UI.startCity)?esc(START_D()[UI.startCity]):`${esc(CITY[UI.startCity].name)} · ${esc(REG[CITY[UI.startCity].reg])}`;
+const homeWhat=()=>START_C.includes(UI.startCity)?esc(START_D()[UI.startCity]):`${esc(CITY[UI.startCity].name)} · ${esc(REG[CITY[UI.startCity].reg])}`;
 /* Your own AS number (#135): any public 16- or 32-bit ASN, but not AS 0, AS_TRANS, the documentation and private ranges, or
    one a network on the map already uses. Left empty, the game picks one from the private-looking 200000s as before. */
 const asnOk=a=>Number.isInteger(a)&&a>=1&&a<=4294967294&&a!==23456&&!(a>=64496&&a<=131071)&&!(a>=4200000000)&&!NETS.some(n=>n.asn===a);
